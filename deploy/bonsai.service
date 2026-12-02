@@ -1,0 +1,21 @@
+# systemd unit: start Bonsai at boot and restart it if it ever stops.
+#   sudo cp deploy/bonsai.service /etc/systemd/system/
+#   (edit User= and the /opt/bonsai paths below to match the install)
+#   sudo systemctl daemon-reload && sudo systemctl enable --now bonsai
+#   journalctl -u bonsai -f        # live log
+[Unit]
+Description=Bonsai live ship data visualisation
+After=network-online.target remote-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bonsai
+WorkingDirectory=/opt/bonsai
+ExecStartPre=/bin/sh -c '[ -x /opt/bonsai/.venv/bin/python ] || (python3 -m venv /opt/bonsai/.venv && /opt/bonsai/.venv/bin/pip install -r /opt/bonsai/requirements.txt)'
+ExecStart=/opt/bonsai/.venv/bin/python -m bonsai --config /opt/bonsai/bonsai.toml
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

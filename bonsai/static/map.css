@@ -1,0 +1,107 @@
+:root {
+  --ocean: #b9d3e6;
+  --land: #ece6d3;
+  --land-edge: #8c836a;
+  --panel-bg: rgba(11, 37, 69, 0.88);
+  --panel-fg: #eef4ff;
+  --panel-muted: #9fb3cc;
+  --accent: #ff922b;
+  --ok: #2b8a3e;
+  --warn: #e67700;
+  --bad: #c92a2a;
+  --track: #1864ab;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --sans: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body { margin: 0; height: 100%; background: var(--ocean); font-family: var(--sans); }
+#map { position: absolute; inset: 0; background: var(--ocean); }
+.leaflet-container { font-family: var(--sans); }
+
+.panel {
+  position: absolute; z-index: 1000;
+  background: var(--panel-bg); color: var(--panel-fg);
+  border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.35);
+  backdrop-filter: blur(3px);
+}
+
+/* ── HUD ── */
+.hud { top: 10px; right: 10px; min-width: 230px; padding: 8px 12px 10px; }
+.hud header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.hud-name { font-weight: 700; font-size: 14px; margin-right: auto; white-space: nowrap; }
+.hud dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; }
+.hud dt { font-size: 11px; color: var(--panel-muted); letter-spacing: .06em; align-self: center; }
+.hud dd { margin: 0; font: 15px/1.35 var(--mono); white-space: nowrap; }
+.hud dd small { font-size: 11px; color: var(--panel-muted); }
+.hud.collapsed dl { display: none; }
+.icon-btn { background: none; border: 0; color: var(--panel-fg); font-size: 16px; cursor: pointer; padding: 0 2px; line-height: 1; }
+
+.chip { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+.chip.live { background: var(--ok); }
+.chip.stale { background: var(--bad); }
+.chip.loading { background: var(--warn); }
+
+/* ── banner ── */
+.banner {
+  position: absolute; z-index: 1100; top: 10px; left: 50%; transform: translateX(-50%);
+  max-width: min(640px, calc(100% - 300px)); padding: 8px 16px; border-radius: 8px;
+  color: #fff; font-weight: 600; font-size: 14px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.3);
+}
+.banner.bad { background: var(--bad); }
+.banner.warn { background: var(--warn); }
+
+/* ── toolbar ── */
+.toolbar { left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; flex-wrap: wrap; justify-content: center; }
+.toolbar button, .toolbar .sel {
+  background: transparent; color: var(--panel-fg); border: 1px solid transparent; border-radius: 7px;
+  padding: 6px 10px; font: 600 13px var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.toolbar button:hover, .toolbar .sel:hover { background: rgba(255,255,255,.1); }
+.toolbar button.active { background: var(--accent); color: #111; }
+.toolbar select { background: #13315c; color: var(--panel-fg); border: 1px solid #36507a; border-radius: 5px; padding: 2px 4px; font: 13px var(--sans); }
+.toolbar .sel span { color: var(--panel-muted); font-weight: 500; }
+
+/* ── cursor / measure readouts ── */
+.cursor { left: 10px; bottom: 58px; padding: 4px 10px; font: 13px var(--mono); }
+.measure { left: 10px; bottom: 92px; padding: 6px 10px; font: 13px var(--mono); }
+
+/* ── nautical scale ── */
+.nm-scale { background: rgba(255,255,255,.85); padding: 2px 6px 3px; border-radius: 4px; font: 11px var(--sans); color: #222; }
+.nm-scale .bar { height: 5px; border: 2px solid #222; border-top: 0; margin-top: 1px; }
+
+/* ── vessel ── */
+svg.vessel-icon { width: 40px; height: 40px; overflow: visible; filter: drop-shadow(0 0 2px rgba(0,0,0,.75)); }
+.vessel-icon .hull { transform-origin: 20px 20px; transition: transform .35s ease-out; }
+
+/* ── graticule labels ── */
+.grat-label { color: #36507a; font: 600 11px var(--mono); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+
+/* ── station plans / waypoints (overlays folder) ── */
+.leaflet-tooltip.station-label { background: rgba(255,255,255,.85); border: 0; box-shadow: none; padding: 0 4px;
+  font: 600 11px var(--sans); color: #222; }
+.leaflet-tooltip.station-label::before { display: none; }
+.hide-station-labels .station-label { display: none; }
+.leaflet-popup-content small { color: #666; }
+
+/* ── layer control ── */
+.leaflet-control-layers { border-radius: 8px !important; }
+.leaflet-control-layers-expanded { max-height: 70vh; overflow: auto; }
+.leaflet-control-layers label small { color: #777; }
+
+/* ── depth legend ── */
+.depth-legend { background: rgba(255,255,255,.9); border-radius: 8px; padding: 6px 9px; font: 11px/1.3 var(--sans);
+  color: #222; box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+.depth-legend header { font-weight: 700; cursor: pointer; margin-bottom: 3px; }
+.depth-legend header::after { content: " ▾"; color: #888; }
+.depth-legend.collapsed header { margin: 0; }
+.depth-legend.collapsed header::after { content: " ▸"; }
+.depth-legend.collapsed .rows { display: none; }
+.depth-legend i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: -1px;
+  border: 1px solid rgba(0,0,0,.2); }
+
+@media (max-width: 640px) {
+  .hud { min-width: 0; left: 10px; right: 10px; }
+  .hud dl { grid-template-columns: auto 1fr auto 1fr; }
+  .banner { top: auto; bottom: 120px; max-width: calc(100% - 32px); }
+  .cursor { display: none !important; }
+}

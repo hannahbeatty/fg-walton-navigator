@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Map</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/map.css?v=__V__">
+</head>
+<body>
+<div id="map" aria-label="Vessel map"></div>
+
+<div id="banner" class="banner" hidden></div>
+
+<aside id="hud" class="panel hud" aria-live="polite">
+  <header>
+    <span id="hud-name" class="hud-name">Vessel</span>
+    <span id="hud-chip" class="chip loading">CONNECTING</span>
+    <button id="hud-toggle" class="icon-btn" title="Collapse panel" aria-label="Collapse panel">–</button>
+  </header>
+  <dl id="hud-body">
+    <dt>UTC</dt><dd id="v-time">—</dd>
+    <dt>LAT</dt><dd id="v-lat">—</dd>
+    <dt>LON</dt><dd id="v-lon">—</dd>
+    <dt>SOG</dt><dd id="v-sog">—</dd>
+    <dt>COG</dt><dd id="v-cog">—</dd>
+    <dt>HDG</dt><dd id="v-hdg">—</dd>
+    <dt>FIX</dt><dd id="v-fix">—</dd>
+    <dt>R/P</dt><dd id="v-att">—</dd>
+    <dt>DEPTH</dt><dd id="v-depth" title="Echosounder depth (if the nav feed has DPT/DBS/DBT) and the map's depth at the ship">—</dd>
+    <dt>AGE</dt><dd id="v-age">—</dd>
+  </dl>
+</aside>
+
+<div id="toolbar" class="panel toolbar" role="toolbar" aria-label="Map tools">
+  <button id="btn-follow" title="Keep the ship centred (F)">⌖ Follow</button>
+  <button id="btn-fit" title="Zoom to the whole track">⤢ Track</button>
+  <label class="sel" title="How much track history to draw">
+    <span>History</span>
+    <select id="sel-hours">
+      <option value="1">1 h</option>
+      <option value="6">6 h</option>
+      <option value="24">24 h</option>
+      <option value="72">3 days</option>
+      <option value="0">Cruise</option>
+    </select>
+  </label>
+  <button id="btn-measure" title="Measure distance and bearing (M). Click points; Esc to finish">📏 Measure</button>
+  <button id="btn-full" title="Full screen">⛶</button>
+</div>
+
+<div id="cursor" class="panel cursor" hidden></div>
+<div id="measure-info" class="panel measure" hidden></div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/map.js?v=__V__"></script>
+</body>
+</html>

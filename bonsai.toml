@@ -1,0 +1,36 @@
+# Bonsai configuration. Every key is optional; see bonsai/config.py for all
+# settings and defaults. Any key can also be overridden with an environment
+# variable BONSAI_<KEY> (e.g. BONSAI_PORT=8080). Relative paths are relative
+# to this file.
+
+[server]
+host = "0.0.0.0"          # 0.0.0.0 = reachable from other computers on the ship LAN
+port = 7860
+vessel_name = "R/V F.G. Walton Smith"
+
+[navigation]
+# "dat"   -> NMEA logger files (… GPSRMC String.dat, … PASHR String.dat)
+# "uhdas" -> UHDAS .gbin (position) + .hbin (heading)
+# "udp"   -> NMEA sentences broadcast on the ship network (UDP); recorded to udp_record_folder
+nav_source = "dat"
+dat_folder = "GPS2"        # POS MV (E.T. Shop) logs; "GPS1" = Raymarine on the bridge
+gbin_folder = "gps_nav"
+hbin_folder = "ship_heading"
+heading_priority = ["HDT", "PASHR", "THS", "posmv", "gyro"]
+stale_after_s = 30
+# only used when nav_source = "udp"
+udp_port = 10110            # 10110 = the registered NMEA-0183 port; ask the ship tech which one
+udp_record_folder = "nav_udp"
+udp_max_rate_hz = 1         # keep at most 1 sentence/s of each type (small recordings)
+
+[data]
+ctd_folder = "ctd"
+adcp_folder = "adcp"
+poll_interval = 5          # seconds between tab refreshes
+
+[map]
+tiles_folder = "tiles"     # offline maps, made in port by: python tools/prepare_maps.py
+region_bbox = [-98.0, 15.0, -60.0, 31.0]   # overview area (lon_min, lat_min, lon_max, lat_max)
+map_center = [25.8, -80.0]
+map_zoom = 8
+overlays_folder = "overlays"   # station plans / waypoints / tracks: .csv .gpx .kml .geojson

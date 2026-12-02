@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+live_data/
+
+# Ship data stays out of the repo (copy it separately):
+# nav logs, UDP recordings, UHDAS bins, CTD casts, ADCP products, sample files
+GPS1/
+GPS2/
+nav_udp/
+gps_nav/
+ship_heading/
+ctd/
+adcp/
+sample_data/
+
+# Map data (public NOAA grids + the tiles built from them) IS kept, so a fresh clone has
+# a working offline map; raw downloads are not
+*.nc
+tiles/*.building.mbtiles

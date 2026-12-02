@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+httpx==0.28.1        # FastAPI TestClient
+gsw==3.6.23          # TEOS-10 cross-check of the PSS-78 salinity code
